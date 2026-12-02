@@ -7,22 +7,22 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://viacep.com.br; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>PRO IMOB · Área do corretor</title>
-<meta name="theme-color" content="#3A57A8">
+<meta name="theme-color" content="#3F3C3E">
 <link rel="icon" href="../icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap">
 <style>
-:root{--brand:#4E71CF;--brand-d:#3A57A8;--sky:#96B9F8;--ice:#BCE0FC;--gray:#737373;--navy:#252C3A;--bg:#F3F5F8;--surface:#fff;--s2:#EAF0FB;--line:#D9E0EC;--fg:#1B2333;--muted:#5D6675;--ok:#1E8E5A;--bad:#C2410C;
+:root{--brand:#514E50;--brand-d:#3F3C3E;--sky:#817E80;--ice:#DCD9DB;--gray:#737373;--navy:#1E1B1D;--bg:#F6F3F5;--surface:#fff;--s2:#F1EEF0;--line:#E0DDDF;--fg:#1E1B1D;--muted:#5D6675;--ok:#1E8E5A;--bad:#FF9900;
   --fd:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--fb:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:14.5px/1.5 var(--fb);min-height:100vh}
-body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(243,245,248,.97) 0%,rgba(243,245,248,.90) 45%,rgba(234,242,255,.72) 100%),var(--img) center bottom/cover no-repeat;pointer-events:none;z-index:0}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(246,243,245,.97) 0%,rgba(246,243,245,.90) 45%,rgba(242,239,241,.72) 100%),var(--img) center bottom/cover no-repeat;pointer-events:none;z-index:0}
 .top,.wrap,.toast{position:relative;z-index:1}.top{position:sticky}.toast{position:fixed}
 h1,h2,h3{font-family:var(--fd);margin:0;line-height:1.05;text-transform:uppercase;letter-spacing:.3px}
 button,input,select,textarea{font:inherit;color:inherit}
-.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(37,44,58,.06)}
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(30,27,29,.06)}
 .top .in{max-width:1180px;margin:auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
-.lg{width:46px;height:46px;flex:none;display:block}.lg svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 8px rgba(37,60,130,.3))}.pessoalp{display:inline-flex;align-items:center;gap:6px}.pessoalp img{width:22px;height:auto}
+.lg{width:46px;height:46px;flex:none;display:block}.lg svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 8px rgba(43,40,42,.3))}.pessoalp{display:inline-flex;align-items:center;gap:6px}.pessoalp img{width:22px;height:auto}
 .lg img{width:100%;height:100%;object-fit:contain}
 .top b{font-family:var(--fd);font-size:21px;text-transform:uppercase;display:block;line-height:1}
 .top small{color:var(--muted);font-size:12px}
@@ -34,7 +34,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .btn.sm{min-height:34px;padding:5px 11px;font-size:13px;border-radius:10px}
 .btn.bad{color:var(--bad)}
 .btn:disabled{opacity:.55;cursor:wait}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(37,44,58,.05)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(30,27,29,.05)}
 .muted{color:var(--muted)}.small{font-size:12.5px}
 label{display:grid;gap:5px;font-weight:500;font-size:13px}
 input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
@@ -67,7 +67,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--sky);border-colo
 .row .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
 @media(max-width:640px){.row{grid-template-columns:72px minmax(0,1fr)}.row img,.row .noimg{width:72px;height:56px}.row .acts{grid-column:1/-1;justify-content:flex-start}}
 .st{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;border-radius:6px;padding:2px 7px;margin-right:6px}
-.st.ativo{background:#E3F4EC;color:var(--ok)}.st.reservado{background:#FFF3DC;color:#9A6200}.st.vendido,.st.alugado{background:#E8EAF0;color:var(--navy)}.st.pausado,.st.arquivado{background:#F1F1F1;color:var(--gray)}
+.st.ativo{background:#E3F4EC;color:var(--ok)}.st.reservado{background:#ff9900;color:#B36B00}.st.vendido,.st.alugado{background:#EBE8EA;color:var(--navy)}.st.pausado,.st.arquivado{background:#F1F1F1;color:var(--gray)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
 .tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;cursor:pointer;font-weight:500}
 .tabs button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
@@ -88,11 +88,20 @@ ol.passos{margin:6px 0 0;padding-left:20px;display:grid;gap:6px}
 @media (min-width:641px){.rimg{--img:var(--t)}}
 @media (min-width:1025px){.rimg{--img:var(--n)}}
 @media (min-width:641px) and (max-width:1024px) and (min-resolution:2dppx){.rimg{--img:var(--n)}}
+
+/* ===== Identidade PRO IMOB (laranja #FF9900, carvão #222021, grafite #454142, gelo #E5E0E6) ===== */
+:root{--orange:#FF9900;--orange-ink:#1A1718}
+.btn.or,.btn.pri,.hero.pmh .search .go,.search .go,.btn.or.go{background:#FF9900!important;border-color:#FF9900!important;color:#1A1718!important;font-weight:700!important;box-shadow:0 6px 14px -6px rgba(0,0,0,.45)!important}
+.btn.or:hover,.btn.pri:hover,.search .go:hover{background:#FFAD33!important}
+.top{border-bottom:3px solid #FF9900!important}
+.tbar{background:#222021!important}
+.eyebrow{display:inline-block;background:#FF9900!important;color:#1A1718!important;padding:4px 10px;border-radius:3px;line-height:1.3}
+.rst b i{color:#FF9900!important;-webkit-text-fill-color:#FF9900!important}
 </style>
 </head>
 <body class="rimg" style="--c:url('../img/casa-piscina-cel.webp');--t:url('../img/casa-piscina-tab.webp');--n:url('../img/casa-piscina-note.webp')">
 <header class="top"><div class="in">
-  <span class="lg"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="pgs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E8FE0"/><stop offset=".55" stop-color="#4E71CF"/><stop offset="1" stop-color="#3F61BE"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#pgs)"/><path d="M20 47 L50 21 L80 47" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="30" y="49" width="9" height="31" rx="1.5" fill="#fff"/><path d="M35 53.5 H46 a8.5 8.5 0 0 1 0 17 H35" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><rect x="61" y="49" width="9" height="31" rx="1.5" fill="#BCE0FC"/></svg></span>
+  <span class="lg"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="pgs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#656264"/><stop offset=".55" stop-color="#514E50"/><stop offset="1" stop-color="#464345"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#pgs)"/><path d="M20 47 L50 21 L80 47" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="30" y="49" width="9" height="31" rx="1.5" fill="#fff"/><path d="M35 53.5 H46 a8.5 8.5 0 0 1 0 17 H35" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><rect x="61" y="49" width="9" height="31" rx="1.5" fill="#DCD9DB"/></svg></span>
   <div><b>PRO IMOB · Área do corretor</b><small class="pessoalp"><img src="../logos/geral-simbolo.png" alt="">Anderson Alves · imóveis, agenciamentos e dados privados</small></div>
   <div class="sp"><a class="btn sm" href="https://claude.ai/artifact/8Y8ZeSbFWjP8A6WFPwXgNe" target="_blank" rel="noopener">PRO IMOBILIÁRIA</a><a class="btn sm" href="../" target="_blank" rel="noopener">Ver o site do cliente</a><button class="btn sm" id="bSair" hidden>Sair</button></div>
 </div></header>
@@ -218,7 +227,7 @@ function ficha(i){
   ${(i.img||[]).length?`<div class="fotos">${i.img.slice(0,8).map(x=>`<div class="ft"><img src="${esc(fotoSrc(x))}" alt=""></div>`).join('')}</div>`:''}
   <style>.fx{width:100%;border-collapse:collapse}.fx th,.fx td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}.fx th{width:38%;color:var(--muted);font-weight:500}</style>
   <div class="g g2"><div><h3 style="font-size:19px;color:var(--brand-d);margin-bottom:6px">O que o cliente vê</h3><table class="fx">${L('Código',i.c)}${L('Situação',STL[i.st||'ativo'])}${L('Tipo',i.t)}${L('Cidade',i.cid)}${L('Bairro',i.b)}${L('Venda',brl(i.v))}${L('Aluguel',i.a?brl(i.a)+'/mês':'')}${L('Condomínio',brl(i.cond))}${L('IPTU (ano)',brl(i.iptu))}${L('Área privativa',i.m2&&i.m2+' m²')}${L('Área total',i.mt&&i.mt+' m²')}${L('Quartos',i.q)}${L('Suítes',i.s)}${L('Banheiros',i.bh)}${L('Vagas',i.g)}${L('Características',(i.carac||[]).join(', '))}</table></div>
-  <div style="background:#FFF9EC;border-radius:14px;padding:12px"><h3 style="font-size:19px;color:#9A6200;margin-bottom:6px">🔒 Só para o corretor</h3>${Object.keys(p).length?`<table class="fx">${PCAMPOS.map(([k,l])=>L(l,p[k])).join('')}</table>`:'<p class="muted small">Nenhum dado privado cadastrado. Use Editar › Dados do corretor.</p>'}</div></div>
+  <div style="background:#ff9900;border-radius:14px;padding:12px"><h3 style="font-size:19px;color:#B36B00;margin-bottom:6px">🔒 Só para o corretor</h3>${Object.keys(p).length?`<table class="fx">${PCAMPOS.map(([k,l])=>L(l,p[k])).join('')}</table>`:'<p class="muted small">Nenhum dado privado cadastrado. Use Editar › Dados do corretor.</p>'}</div></div>
   ${i.desc?`<div><h3 style="font-size:19px;color:var(--brand-d)">Descrição</h3><p style="white-space:pre-line;margin:6px 0 0">${esc(i.desc)}</p></div>`:''}</div>`;
   $('#bVolta').onclick=e=>{e.preventDefault();telaLista()};
   $('#bCop').onclick=async()=>{try{await navigator.clipboard.writeText(txt);toast('Texto copiado, sem dados privados.')}catch(e){prompt('Copie o texto:',txt)}};
@@ -261,7 +270,7 @@ function telaForm(i,novo){
     <div class="drop" id="drop"><b>Toque para escolher fotos</b> ou arraste aqui<br><span class="small muted">A primeira é a capa. As fotos são reduzidas automaticamente para o site ficar rápido.</span></div>
     <div class="fotos" id="fotos"></div>
    </div>
-   <div class="sec" style="background:#FFF9EC;margin:0 -22px;padding:20px 22px;border-radius:0 0 14px 14px"><h3><i>🔒</i>Dados do corretor (privados)</h3>
+   <div class="sec" style="background:#ff9900;margin:0 -22px;padding:20px 22px;border-radius:0 0 14px 14px"><h3><i>🔒</i>Dados do corretor (privados)</h3>
     <p class="small muted" style="margin:0">Visíveis só aqui no painel, criptografados. Use na prospecção e no atendimento.</p>
     <div class="g g3">${PCAMPOS.filter(x=>x[0]!=='obs').map(([k,l])=>`<label>${l}<input id="p_${k}" value="${esc((pv[k])||'')}"${k==='cep'?' inputmode="numeric" placeholder="93000-000"':k==='dtag'||k==='autv'?' type="date"':''}></label>`).join('')}</div>
     <label>Observações internas<textarea id="p_obs" style="min-height:90px" placeholder="Motivo da venda, urgência, aceita contraproposta, histórico de visitas...">${esc(pv.obs||'')}</textarea></label>
