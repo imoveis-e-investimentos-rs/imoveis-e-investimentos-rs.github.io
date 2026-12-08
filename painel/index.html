@@ -7,12 +7,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://viacep.com.br; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>PRO IMOB · Área do corretor</title>
-<meta name="theme-color" content="#3A57A8">
+<meta name="theme-color" content="#D35400">
 <link rel="icon" href="../icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap">
 <style>
-:root{--brand:#4E71CF;--brand-d:#3A57A8;--sky:#96B9F8;--ice:#BCE0FC;--gray:#737373;--navy:#252C3A;--bg:#F3F5F8;--surface:#fff;--s2:#EAF0FB;--line:#D9E0EC;--fg:#1B2333;--muted:#5D6675;--ok:#1E8E5A;--bad:#C2410C;
+:root{--brand:#FF7518;--brand-d:#D35400;--sky:#FFB07A;--ice:#FFE0C7;--gray:#737373;--navy:#1E1E1E;--bg:#F7F5F3;--surface:#fff;--s2:#FFF1E6;--line:#E8DFD6;--fg:#222222;--muted:#5D6675;--ok:#1E8E5A;--bad:#C2410C;
   --fd:"Barlow Condensed","Arial Narrow",Arial,sans-serif;--fb:Poppins,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:14.5px/1.5 var(--fb);min-height:100vh}
@@ -20,9 +20,9 @@ body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg
 .top,.wrap,.toast{position:relative;z-index:1}.top{position:sticky}.toast{position:fixed}
 h1,h2,h3{font-family:var(--fd);margin:0;line-height:1.05;text-transform:uppercase;letter-spacing:.3px}
 button,input,select,textarea{font:inherit;color:inherit}
-.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(37,44,58,.06)}
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(30,30,30,.06)}
 .top .in{max-width:1180px;margin:auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
-.lg{width:46px;height:46px;flex:none;display:block}.lg svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 8px rgba(37,60,130,.3))}.pessoalp{display:inline-flex;align-items:center;gap:6px}.pessoalp img{width:22px;height:auto}
+.lg{width:46px;height:46px;flex:none;display:block}.lg svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 8px rgba(30,30,30,.3))}.pessoalp{display:inline-flex;align-items:center;gap:6px}.pessoalp img{width:22px;height:auto}
 .lg img{width:100%;height:100%;object-fit:contain}
 .top b{font-family:var(--fd);font-size:21px;text-transform:uppercase;display:block;line-height:1}
 .top small{color:var(--muted);font-size:12px}
@@ -30,11 +30,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:1180px;margin:auto;padding:22px 18px 80px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600;text-decoration:none;color:var(--fg)}
 .btn:hover{border-color:var(--brand)}
-.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff}.btn.pri:hover{background:var(--brand-d)}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#1E1E1E}.btn.pri:hover{background:var(--brand-d)}
 .btn.sm{min-height:34px;padding:5px 11px;font-size:13px;border-radius:10px}
 .btn.bad{color:var(--bad)}
 .btn:disabled{opacity:.55;cursor:wait}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(37,44,58,.05)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 4px 18px rgba(30,30,30,.05)}
 .muted{color:var(--muted)}.small{font-size:12.5px}
 label{display:grid;gap:5px;font-weight:500;font-size:13px}
 input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
@@ -55,7 +55,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--sky);border-colo
 .ft{position:relative;border-radius:12px;overflow:hidden;background:var(--s2);aspect-ratio:4/3;border:2px solid transparent}
 .ft:first-child{border-color:var(--brand)}
 .ft img{width:100%;height:100%;object-fit:cover;display:block}
-.ft .cap{position:absolute;left:6px;top:6px;background:var(--brand);color:#fff;font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px}
+.ft .cap{position:absolute;left:6px;top:6px;background:var(--brand);color:#1E1E1E;font-size:11px;font-weight:600;border-radius:6px;padding:2px 7px}
 .ft .bar{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;gap:4px;padding:5px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
 .ft .bar button{border:0;background:rgba(255,255,255,.92);border-radius:7px;width:30px;height:28px;cursor:pointer;font-weight:700}
 .drop{border:2px dashed var(--sky);border-radius:14px;padding:22px;text-align:center;background:var(--s2);cursor:pointer}
@@ -70,7 +70,7 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--sky);border-colo
 .st.ativo{background:#E3F4EC;color:var(--ok)}.st.reservado{background:#FFF3DC;color:#9A6200}.st.vendido,.st.alugado{background:#E8EAF0;color:var(--navy)}.st.pausado,.st.arquivado{background:#F1F1F1;color:var(--gray)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
 .tabs button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;cursor:pointer;font-weight:500}
-.tabs button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.tabs button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#1E1E1E}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:50;max-width:92vw}
 .save{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:18px 0 6px;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
 .hint{background:var(--s2);border-radius:12px;padding:12px 14px;font-size:13px}
@@ -92,7 +92,7 @@ ol.passos{margin:6px 0 0;padding-left:20px;display:grid;gap:6px}
 </head>
 <body class="rimg" style="--c:url('../img/casa-piscina-cel.webp');--t:url('../img/casa-piscina-tab.webp');--n:url('../img/casa-piscina-note.webp')">
 <header class="top"><div class="in">
-  <span class="lg"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="pgs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E8FE0"/><stop offset=".55" stop-color="#4E71CF"/><stop offset="1" stop-color="#3F61BE"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#pgs)"/><path d="M20 47 L50 21 L80 47" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="30" y="49" width="9" height="31" rx="1.5" fill="#fff"/><path d="M35 53.5 H46 a8.5 8.5 0 0 1 0 17 H35" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><rect x="61" y="49" width="9" height="31" rx="1.5" fill="#BCE0FC"/></svg></span>
+  <span class="lg"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="pgs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8C3A"/><stop offset=".55" stop-color="#FF7518"/><stop offset="1" stop-color="#D06E2C"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#pgs)"/><path d="M20 47 L50 21 L80 47" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><rect x="30" y="49" width="9" height="31" rx="1.5" fill="#fff"/><path d="M35 53.5 H46 a8.5 8.5 0 0 1 0 17 H35" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><rect x="61" y="49" width="9" height="31" rx="1.5" fill="#FFE0C7"/></svg></span>
   <div><b>PRO IMOB · Área do corretor</b><small class="pessoalp"><img src="../logos/geral-simbolo.png" alt="">Anderson Alves · imóveis, agenciamentos e dados privados</small></div>
   <div class="sp"><a class="btn sm" href="https://claude.ai/artifact/8Y8ZeSbFWjP8A6WFPwXgNe" target="_blank" rel="noopener">PRO IMOBILIÁRIA</a><a class="btn sm" href="../" target="_blank" rel="noopener">Ver o site do cliente</a><button class="btn sm" id="bSair" hidden>Sair</button></div>
 </div></header>
