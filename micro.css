@@ -179,3 +179,5 @@ footer a{display:block;color:#EFD5C3;text-decoration:none;padding:3px 0;font-siz
 .hero .lead{text-shadow:0 1px 3px rgba(46,46,46,.6)}
 .brand.pmlk{display:block}.pmlogo{display:block;width:270px;height:auto}@media (max-width:520px){.pmlogo{width:220px}}
 .hero h1{font-family:"Saira Extra Condensed","Arial Narrow",sans-serif;font-weight:700;letter-spacing:1px;color:#fff;text-shadow:0 6px 14px rgba(46,46,46,.45)}
+
+.pmlogo.pmimg{width:auto;height:92px}@media (max-width:640px){.pmlogo.pmimg{height:66px}}
