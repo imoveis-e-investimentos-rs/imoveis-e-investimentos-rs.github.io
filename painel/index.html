@@ -373,9 +373,9 @@ telaEntrar();
 function ajustarCab(){const h=document.querySelector('.hdtx b'),a=document.querySelector('.assin');if(!h||!a)return;
  a.style.display='none';const W=h.getBoundingClientRect().width;a.style.display='';if(!W)return;a.style.width=W+'px';a.parentElement.style.width=W+'px';const r=W/341,im=a.querySelector('img'),tx=a.querySelector('.tx'),nm=a.querySelector('.nm'),ds=a.querySelector('.ds');
  const hb=h.getBoundingClientRect();
- a.style.marginTop=(16*r)+'px';im.style.width=(54*r)+'px';im.style.marginRight=(24*r)+'px';tx.style.paddingTop=(2*r)+'px';
+ a.style.marginTop=(8*r)+'px';im.style.width=(62*r)+'px';im.style.marginRight=(16*r)+'px';tx.style.paddingTop=(3*r)+'px';
  const caber=(el,larg,alt)=>{el.style.fontSize=alt+'px';const w=el.getBoundingClientRect().width;if(w)el.style.fontSize=(alt*larg/w)+'px'};
- caber(nm,264*r,30*r);caber(ds,263*r,14*r);ds.style.marginTop=(9*r)+'px'}
+ caber(nm,264*r,30*r);caber(ds,263*r,14*r);ds.style.marginTop=(4*r)+'px'}
 ['load','resize'].forEach(e=>addEventListener(e,ajustarCab));if(document.fonts)document.fonts.ready.then(ajustarCab);setTimeout(ajustarCab,60);
 </script>
 </body>
