@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://viacep.com.br; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>PRO IMOB · Área do corretor</title>
+<title>PRO IMOB · Área do criador</title>
 <meta name="theme-color" content="#D35400">
 <link rel="icon" href="../icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -124,6 +124,21 @@ function vigiar(){clearTimeout(TIMER);if(KEY)TIMER=setTimeout(()=>bloquear('Pain
 ['click','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,vigiar,{passive:true}));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)vigiar()});
 const STL={ativo:'No ar',reservado:'Reservado',pausado:'Pausado',vendido:'Vendido',alugado:'Alugado',arquivado:'Na lixeira'};
+const ACESSOARQ='acesso.enc.json';
+const CRIADORES=['andersonpinto.rs@gmail.com','andersonalvespinto@gmail.com','kenny.alves@gmail.com','corretorandersonalves.invest.rs@gmail.com','anderson.invest.consorcios@gmail.com'];
+async function lerAcessoRepo(){
+  try{const r=await fetch('../'+ACESSOARQ+'?t='+Date.now(),{cache:'no-store'});if(r.ok)return await r.json()}catch(e){}
+  try{const r=await fetch(API+ACESSOARQ+'?ref='+BR+'&t='+Date.now(),{headers:{Accept:'application/vnd.github+json'}});if(r.ok){const j=await r.json();return JSON.parse(unb64(j.content))}}catch(e){}
+  return null}
+async function abrirAcessoRepo(o,pw){const k=await derivar(pw,b64u8(o.s),o.it);try{return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64u8(o.iv)},k,b64u8(o.d)))}catch(e){throw new Error('Senha de criador incorreta.')}}
+async function gravarAcessoRepo(tk,pw){
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await derivar(pw,salt,IT);
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k,new TextEncoder().encode(tk)));
+  const atual=await gh(ACESSOARQ);
+  const body={message:'Acesso de criador: chave do painel criptografada com a senha do criador',content:b64(JSON.stringify({v:1,alg:'PBKDF2-SHA256/AES-GCM-256',it:IT,s:u8b64(salt),iv:u8b64(iv),d:u8b64(ct)})),branch:BR};if(atual)body.sha=atual.sha;
+  await gh(ACESSOARQ,{method:'PUT',headers:{Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify(body)});
+}
+let ACESSO=null;
 const PRIVARQ='privado.enc.json';let PRIV=null,PSHA=null,KEY=null,SALT=null,PRE=null;
 (()=>{const h=location.hash;if(!/^#novo\?/.test(h))return;const q=new URLSearchParams(h.slice(6));const pub={},priv={};
  ['t','fin','cid','b','ti','desc'].forEach(k=>{if(q.get(k))pub[k]=q.get(k)});['v','a','q','m2','g','bh'].forEach(k=>{const v=Number(String(q.get(k)||'').replace(/\D/g,''));if(v)pub[k]=v});
@@ -175,21 +190,46 @@ function proxCod(){let n=0;DB.imoveis.forEach(i=>{const m=/^AA(\d+)$/.exec(i.c);
 function telaEntrar(){
   $('#bSair').hidden=true;
   $('#app').innerHTML=`<div class="card g" style="max-width:640px;margin:20px auto">
-   <h2 style="font-size:30px">Entrar no painel</h2>
-   <p class="muted" style="margin:0">Aqui você cadastra, edita e tira do ar os imóveis que aparecem no seu site. Para salvar, o painel usa uma chave de acesso do GitHub que fica guardada <b>só neste aparelho</b>, nunca no site.</p>
-   ${ls.get('tokenEnc')?'<p class="hint" id="tkSalvo" style="margin:0">🔒 Chave do GitHub guardada neste aparelho, criptografada com a sua senha. <a href="#" id="tkTroca">Usar outra chave</a></p>':''}<label id="tkBox" ${ls.get('tokenEnc')?'hidden':''}>Chave de acesso (token do GitHub)<input id="tk" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..."></label>
-   <label>Senha dos dados privados<input id="pw" type="password" autocomplete="current-password" placeholder="mínimo 12 caracteres (use uma frase)"></label>
-   <p class="small muted" style="margin:-6px 0 0">A mesma senha protege a chave do GitHub neste aparelho e os dados privados (endereço, proprietário, chave e observações), que só aparecem aqui no painel. Na primeira vez você cria a senha. Guarde-a bem: sem ela os dados privados não podem ser recuperados. O painel se bloqueia sozinho após 20 minutos sem uso.</p>
+   <h2 style="font-size:30px">Entrar como criador</h2>
+   <p class="muted" style="margin:0">Cadastre, edite e tire do ar os imóveis do seu site em qualquer aparelho: celular, tablet ou computador. Basta o seu e-mail de criador e a sua senha.</p>
+   <label>E-mail de criador<input id="em" type="email" autocomplete="username" placeholder="andersonpinto.rs@gmail.com" value="${esc(ls.get('email')||'')}"></label>
+   <label>Senha de criador<input id="pw" type="password" autocomplete="current-password" placeholder="mínimo 12 caracteres (use uma frase)"></label>
+   <p class="hint" id="tkInfo" style="margin:0">Verificando o acesso de criador…</p>
+   <label id="tkBox" hidden>Chave de acesso do GitHub (só na primeira configuração)<input id="tk" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_..."></label>
    <button class="btn pri" id="bEntrar">Entrar</button>
-   <div class="hint"><b>Primeira vez? Crie a chave em 2 minutos:</b><ol class="passos">
+   <p class="small muted" style="margin:0">A senha de criador abre a chave de publicação e os dados privados (endereço, proprietário, chave e observações). Ninguém a vê, nem o site. Guarde-a bem: sem ela os dados privados não podem ser recuperados. O painel se bloqueia sozinho após 20 minutos sem uso.</p>
+   <div class="hint" id="tkPassos" hidden><b>Configuração única (2 minutos):</b><ol class="passos">
     <li>No GitHub da conta <b>imoveis-e-investimentos-rs</b>, abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Settings › Developer settings › Fine-grained tokens › Generate new token</a>.</li>
     <li>Nome: <b>Painel de imóveis</b>. Validade: 1 ano.</li>
     <li>Repository access: <b>Only select repositories</b> › <b>imoveis-e-investimentos-rs.github.io</b>.</li>
     <li>Permissions › Repository permissions › <b>Contents: Read and write</b>. Nada mais.</li>
-    <li>Gere, copie e cole aqui. Não envie essa chave para ninguém.</li></ol></div></div>`;
-  const tt=$('#tkTroca');if(tt)tt.onclick=e=>{e.preventDefault();ls.set('tokenEnc',null);$('#tkSalvo').remove();$('#tkBox').hidden=false};
-  $('#bEntrar').onclick=async()=>{let v=$('#tk').value.trim();const pw=$('#pw').value;if(pw.length<12)return toast('Use uma senha com pelo menos 12 caracteres. Dica: uma frase, como “Casa-azul-em-Sapucaia-2026”.');if(!v&&!ls.get('tokenEnc'))return toast('Cole a chave de acesso do GitHub.');if(v&&!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(v))return toast('Isso não parece uma chave do GitHub (começa com github_pat_). Não cole senhas aqui.');const b=$('#bEntrar');b.disabled=true;b.textContent='Verificando…';
-    try{if(!v)v=await abrirToken(pw);TOKEN=v;await carregar();const st=await abrirCofre(pw);if(st==='novo'&&prompt('Primeiro acesso: digite a senha de novo para confirmar')!==pw){KEY=null;throw new Error('As senhas não conferem.')}await guardarToken(v,pw);$('#pw').value='';vigiar();telaLista();if(PRE){telaForm(null);toast('Dados do lead do PRO IMOBILIÁRIA carregados. Complete fotos e valores e salve.',6000)}}catch(e){TOKEN=null;toast(e.message,6000);b.disabled=false;b.textContent='Entrar'}};
+    <li>Gere, copie e cole acima. Depois disso, em qualquer aparelho, você só usa e-mail e senha.</li></ol></div>
+   <p class="small" style="margin:0"><a href="#" id="tkTroca">Trocar a chave do GitHub (vencida ou nova)</a></p></div>`;
+  const mostrarChave=on=>{$('#tkBox').hidden=!on;$('#tkPassos').hidden=!on};
+  lerAcessoRepo().then(o=>{ACESSO=o;const i=$('#tkInfo');if(!i)return;
+    if(o||ls.get('tokenEnc')){i.textContent='🔒 Acesso de criador ativo: entre com e-mail e senha em qualquer aparelho.'}
+    else{i.textContent='Primeira configuração: cole a chave do GitHub uma única vez. Depois ela fica guardada, criptografada com a sua senha.';mostrarChave(true)}});
+  $('#tkTroca').onclick=e=>{e.preventDefault();ls.set('tokenEnc',null);mostrarChave(true);$('#tk').focus()};
+  $('#pw').addEventListener('keydown',e=>{if(e.key==='Enter')$('#bEntrar').click()});
+  $('#bEntrar').onclick=async()=>{const em=$('#em').value.trim().toLowerCase();let v=$('#tk').value.trim();const pw=$('#pw').value;
+    if(!CRIADORES.includes(em))return toast('Este e-mail não está cadastrado como criador do PRO IMOB.',6000);
+    if(pw.length<12)return toast('Use uma senha com pelo menos 12 caracteres. Dica: uma frase, como “Casa-azul-em-Sapucaia-2026”.',6000);
+    if(v&&!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(v))return toast('Isso não parece uma chave do GitHub (começa com github_pat_). Não cole senhas aqui.',6000);
+    const b=$('#bEntrar');b.disabled=true;b.textContent='Verificando…';
+    try{
+      if(!ACESSO)ACESSO=await lerAcessoRepo();
+      const nova=!!v;
+      if(!v&&ls.get('tokenEnc'))v=await abrirToken(pw);
+      if(!v&&ACESSO)v=await abrirAcessoRepo(ACESSO,pw);
+      if(!v){mostrarChave(true);throw new Error('Cole a chave do GitHub para a configuração única.')}
+      TOKEN=v;await carregar();const st=await abrirCofre(pw);
+      if(st==='novo'&&prompt('Primeiro acesso: digite a senha de criador de novo para confirmar')!==pw){KEY=null;throw new Error('As senhas não conferem.')}
+      if(st==='novo')await gravarCofre('Cria o cofre dos dados privados');
+      await guardarToken(v,pw);
+      if(nova||!ACESSO){await gravarAcessoRepo(v,pw);ACESSO=await lerAcessoRepo();toast('Acesso de criador liberado: agora é só e-mail e senha em qualquer aparelho.',6000)}
+      ls.set('email',em);$('#pw').value='';vigiar();telaLista();
+      if(PRE){telaForm(null);toast('Dados do lead do PRO IMOBILIÁRIA carregados. Complete fotos e valores e salve.',6000)}
+    }catch(e){TOKEN=null;toast(e.message,6000);b.disabled=false;b.textContent='Entrar'}};
 }
 function telaLista(){
   $('#bSair').hidden=false;ED=null;
